@@ -4,8 +4,13 @@ import pandas as pd
 import joblib
 
 # Load saved model and feature columns
-model = joblib.load("diabetes_model.pkl")
-model_columns = joblib.load("model_columns.pkl")
+import os
+
+current_dir = os.path.dirname(os.path.abspath(__file__))
+
+model = joblib.load(os.path.join(current_dir, "diabetes_model.pkl"))
+model_columns = joblib.load(os.path.join(current_dir, "model_columns.pkl"))
+
 
 
 
